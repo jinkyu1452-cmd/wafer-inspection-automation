@@ -1,0 +1,160 @@
+{
+  "profile": "5801190b6802a1b7fdea5ec068c23e31654309d528233923a628edd72a4b0a29",
+  "slots": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "sourceProfileDigest": "6cad97d69b9343adf4947eb26e15367cb18ebf5d52f9be0ae079c2ea67601656",
+  "pickupRouteEvidence": "../../evidence/PICK_roundtrip_20261203.log",
+  "latestPerSlotCycles": [
+    {
+      "slot": "1",
+      "taughtAbove": [
+        28.4,
+        -12.4,
+        -79.31,
+        4.96,
+        -1.06,
+        -17.63
+      ],
+      "taughtPlace": [
+        32.29,
+        -13.0,
+        -97.26,
+        19.85,
+        -1.5,
+        -16.88
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 510.4529999999795,
+          "ts": "2026-12-03T06:05:01.201280+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-B1",
+            "slot": "B1",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "slot": "2",
+      "taughtAbove": [
+        13.1,
+        -12.05,
+        -79.91,
+        5.36,
+        -0.15,
+        -32.86
+      ],
+      "taughtPlace": [
+        13.49,
+        -18.16,
+        -90.8,
+        19.08,
+        -1.56,
+        -35.7
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 543.655999999959,
+          "ts": "2026-12-03T06:05:34.398226+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-B2",
+            "slot": "B2",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "slot": "3",
+      "taughtAbove": [
+        37.38,
+        22.68,
+        -110.71,
+        1.02,
+        -1.56,
+        -8.65
+      ],
+      "taughtPlace": [
+        38.89,
+        13.13,
+        -123.28,
+        19.54,
+        -1.48,
+        -10.29
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 568.8589999999385,
+          "ts": "2026-12-03T06:05:59.607205+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-B3",
+            "slot": "B3",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "slot": "4",
+      "taughtAbove": [
+        14.85,
+        17.68,
+        -107.98,
+        3.67,
+        -0.28,
+        -31.16
+      ],
+      "taughtPlace": [
+        16.54,
+        11.33,
+        -122.44,
+        21.1,
+        -1.59,
+        -32.65
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 594.655999999959,
+          "ts": "2026-12-03T06:06:25.398188+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-B4",
+            "slot": "B4",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    }
+  ],
+  "review": "New PICK round trip confirmed without contact by operator; all eight destinations verified occupied and final CENTER/open observed on 2026-12-03. External R1 MQTT integration not tested by this local upstream trial.",
+  "pickupOperatorConfirmedNoContact": true,
+  "latestTransferEvidence": "../../evidence/AB_new_PICK_20261203.jsonl"
+}

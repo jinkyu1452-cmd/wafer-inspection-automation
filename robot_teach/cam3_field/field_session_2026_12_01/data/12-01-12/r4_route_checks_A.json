@@ -1,0 +1,160 @@
+{
+  "profile": "ade754704e1bd8f40a1ea06167bfd0e039c9a4f4d0c65cf85e0eaa5da3bf7c42",
+  "slots": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "sourceProfileDigest": "3f7899e57ec00c7317b9c499acaa7e6b1e03b224d60ba205de5586e2da46ba4c",
+  "pickupRouteEvidence": "../../evidence/PICK_roundtrip_20261203.log",
+  "latestPerSlotCycles": [
+    {
+      "slot": "1",
+      "taughtAbove": [
+        58.35,
+        -37.35,
+        -41.83,
+        -4.74,
+        2.02,
+        16.43
+      ],
+      "taughtPlace": [
+        61.78,
+        -44.56,
+        -48.86,
+        4.92,
+        -2.02,
+        13.62
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 76.18699999991804,
+          "ts": "2026-12-03T05:57:46.944433+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-A1",
+            "slot": "A1",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "slot": "2",
+      "taughtAbove": [
+        50.09,
+        -19.86,
+        -66.0,
+        -1.58,
+        2.72,
+        6.41
+      ],
+      "taughtPlace": [
+        53.87,
+        -25.48,
+        -80.77,
+        17.22,
+        -0.08,
+        5.53
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 98.23399999993853,
+          "ts": "2026-12-03T05:58:08.980482+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-A2",
+            "slot": "A2",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "slot": "3",
+      "taughtAbove": [
+        70.22,
+        -20.21,
+        -63.54,
+        -7.64,
+        0.26,
+        25.31
+      ],
+      "taughtPlace": [
+        72.07,
+        -22.41,
+        -83.05,
+        16.43,
+        0.35,
+        28.38
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 452.84399999992456,
+          "ts": "2026-12-03T06:04:03.596343+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-A3",
+            "slot": "A3",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "slot": "4",
+      "taughtAbove": [
+        62.49,
+        -0.35,
+        -86.48,
+        -0.96,
+        0.96,
+        20.12
+      ],
+      "taughtPlace": [
+        64.77,
+        -2.37,
+        -111.0,
+        25.31,
+        0.61,
+        18.89
+      ],
+      "source": {
+        "kind": "actual-local-upstream-R1-session",
+        "file": "../../evidence/AB_new_PICK_20261203.jsonl",
+        "event": {
+          "event": "BROKER_EVENT",
+          "t": 490.8279999999795,
+          "ts": "2026-12-03T06:04:41.572291+00:00",
+          "topic": "line/r4/event",
+          "body": {
+            "type": "SLOT_VERIFIED",
+            "cmdId": "local-20261203_145630-A4",
+            "slot": "A4",
+            "state": "OCCUPIED",
+            "angleResult": "UNKNOWN"
+          }
+        }
+      }
+    }
+  ],
+  "review": "New PICK round trip confirmed without contact by operator; all eight destinations verified occupied and final CENTER/open observed on 2026-12-03. External R1 MQTT integration not tested by this local upstream trial.",
+  "pickupOperatorConfirmedNoContact": true,
+  "latestTransferEvidence": "../../evidence/AB_new_PICK_20261203.jsonl"
+}

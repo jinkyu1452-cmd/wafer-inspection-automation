@@ -1,0 +1,71 @@
+name: CI R2 Arduino
+
+on:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/arduino/**'
+      - 'tests/merge_readiness/arduino/**'
+      - '.github/workflows/ci-r2.yml'
+      - '!**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  r2:
+    name: Arduino UNO 빌드·밀대 시험
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # job 수준 env에서는 runner 컨텍스트를 쓸 수 없어 첫 step에서 같은 값으로 설정
+      - name: Arduino 사용자 폴더 설정
+        run: echo "ARDUINO_DIRECTORIES_USER=$RUNNER_TEMP/r2-arduino" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "1.4.1"
+
+      - name: Arduino UNO 빌드
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.8
+          arduino-cli lib install ArduinoJson@6.21.5
+          arduino-cli lib install hd44780@1.3.2
+          for sketch in R2_Main_Actuator_Test R2_Main_Only_Test R2_Actuator_Time_Test R2_Feed_Serial_Test; do
+            arduino-cli compile --fqbn arduino:avr:uno "firmware/arduino/$sketch"
+          done
+
+      - name: 밀대 타이밍과 정지 동작 시험
+        run: |
+          test_dir=tests/merge_readiness/arduino
+          g++ -std=c++17 -Wall -Wextra -Werror -I "$test_dir" "$test_dir/r2_actuator_test.cpp" -o "$RUNNER_TEMP/r2-actuator-test"
+          "$RUNNER_TEMP/r2-actuator-test"
+
+      - name: USB JSON 공급 오류 해제 시험
+        run: |
+          test_dir=tests/merge_readiness/arduino
+          g++ -std=c++17 -Wall -Wextra -Werror -I "$test_dir" \
+            -isystem "$ARDUINO_DIRECTORIES_USER/libraries/ArduinoJson/src" \
+            "$test_dir/r2_clear_feed_fault_test.cpp" -o "$RUNNER_TEMP/r2-clear-feed-fault-test"
+          "$RUNNER_TEMP/r2-clear-feed-fault-test"
+
+      - name: USB JSON 밀대 후퇴(RECOVER_PUSHER) 시험
+        run: |
+          test_dir=tests/merge_readiness/arduino
+          g++ -std=c++17 -Wall -Wextra -Werror -I "$test_dir"             -isystem "$ARDUINO_DIRECTORIES_USER/libraries/ArduinoJson/src"             "$test_dir/r2_recover_pusher_test.cpp" -o "$RUNNER_TEMP/r2-recover-pusher-test"
+          "$RUNNER_TEMP/r2-recover-pusher-test"
+
+      - name: 고정부·NG·응답 크기 시험(firmware/arduino/tests)
+        run: |
+          test_dir=tests/merge_readiness/arduino
+          for t in r2_clamp_serial_test r2_ng_serial_test r2_reply_limits_test r2_stop_lcd_test; do
+            g++ -std=c++17 -Wall -Wextra -DR2_CLAMP_HOST_TEST -I "$test_dir"               -isystem "$ARDUINO_DIRECTORIES_USER/libraries/ArduinoJson/src"               "firmware/arduino/tests/$t.cpp" -o "$RUNNER_TEMP/$t"
+            "$RUNNER_TEMP/$t"
+          done
